@@ -15,7 +15,7 @@
 
 2、直接赋值的坑
 
-'''
+3） 代码1
 import tensorflow as tf
 
 x = tf.Variable(0.0)

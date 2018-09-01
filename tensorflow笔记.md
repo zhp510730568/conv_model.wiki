@@ -16,7 +16,7 @@
 2、直接赋值的坑
 
 3） 代码1
-import tensorflow as tf
+`import tensorflow as tf
 
 x = tf.Variable(0.0)
 tf.summary.histogram(name='variable_x', values=x)
@@ -35,5 +35,4 @@ with tf.Session() as session:
         # merge = session.run(merge_op)
         # writer.add_summary(merge, i)
         print(y.eval())
-    print(x.eval())
-'''
+    print(x.eval())`

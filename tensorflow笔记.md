@@ -14,7 +14,8 @@
     说明：数值稳定的，注意和方法一的区别，labels是onehot的结果，shape是`[batch_size, num_classes]`,还有个参数可以用作平滑onehot的labels平滑的参数label_smoothing，实践证明在nnlm中能取得更好效果.
 
 2、直接赋值的坑
-`
+
+'''
 import tensorflow as tf
 
 x = tf.Variable(0.0)
@@ -35,4 +36,4 @@ with tf.Session() as session:
         # writer.add_summary(merge, i)
         print(y.eval())
     print(x.eval())
-`
+'''

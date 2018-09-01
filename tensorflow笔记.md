@@ -12,3 +12,27 @@
     3） 方法三
     loss3 = tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(logits=logits, labels=y_onehot))
     说明：数值稳定的，注意和方法一的区别，labels是onehot的结果，shape是`[batch_size, num_classes]`,还有个参数可以用作平滑onehot的labels平滑的参数label_smoothing，实践证明在nnlm中能取得更好效果.
+
+2、直接赋值的坑
+`
+import tensorflow as tf
+
+x = tf.Variable(0.0)
+tf.summary.histogram(name='variable_x', values=x)
+x_plus_1 = tf.assign_add(x, 1, name='add')
+
+with tf.control_dependencies([x_plus_1]):
+    y = x
+    tf.summary.histogram(name='variable1', values=y)
+init = tf.initialize_all_variables()
+merge_op = tf.summary.merge_all()
+
+with tf.Session() as session:
+    init.run()
+    writer = tf.summary.FileWriter('./logdir', session.graph)
+    for i in range(5):
+        # merge = session.run(merge_op)
+        # writer.add_summary(merge, i)
+        print(y.eval())
+    print(x.eval())
+`

@@ -1,4 +1,5 @@
 1、交叉熵计算
+    
     1) 方法一
     loss1 = tf.losses.sparse_softmax_cross_entropy(logits=logits, labels=self.y) 
     说明：labels和方法三有区别，labels必须是`int32`或者`int64`类型，shape是`[batch_size]`，还有不需要reduce_mean操作.

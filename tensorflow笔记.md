@@ -6,7 +6,7 @@ loss1 = tf.losses.sparse_softmax_cross_entropy(logits=logits, labels=self.y)
 2) 方法二
 y_onehot = tf.one_hot(self.y, depth=3)
 loss2 = tf.reduce_mean(-tf.reduce_sum(y_onehot * tf.log(tf.nn.softmax(logits)), [1]))
-说明：直接按交叉熵的定义计算的，计算不是数值稳定的，直接使用会出现问题，建议使用tensorflow api。
+说明：直接按交叉熵的定义计算的，计算不是数值稳定的，直接使用会出现问题，建议使用tensorflow api.
 
 3） 方法三
 loss3 = tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(logits=logits, labels=y_onehot))

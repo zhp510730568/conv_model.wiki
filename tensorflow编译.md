@@ -1,4 +1,5 @@
-针对不同cuda版本和cudnn版本，编译tensorflow源码的坑太多了。github找到了一个使用docker容器编译的repo，脚本写的太好了，一次性就能编译通过，地址是：https://github.com/ghostplant/tensorflow-cuda-optimized，也可以直接下载已编译好的release版本。
+针对不同cuda版本和cudnn版本，编译tensorflow源码的坑太多了。github找到了一个使用docker容器编译的repo，脚本写的太好了，一次性就能编译通过，地址是：https://github.com/ghostplant/tensorflow-cuda-optimized
+，也可以直接下载已编译好的release版本。
 
 遇到的坑：
 

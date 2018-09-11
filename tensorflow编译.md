@@ -6,6 +6,7 @@
 1）安装Tensorflow过程pip安装报错"{finename}.whl is not a supported wheel on this platform"：这个错误主要是因为编译的目标python版本和pip绑定的python不匹配导致的，这点比较坑。
 
 2）安装完成后，执行命令nvidia-smi报错"Failed to initialize NVML: Driver/library version mismatch":一直纳闷cuda驱动没动过，为啥安装完tensorflow就报这个错误，stackoverflow解释是"tell us the Nvidia driver kernel module (kmod) have a wrong version, so we should unload this driver, and then load the correct version of kmod",实际重启就会重新加载，也可以不重启手动加载，但是比较麻烦。
+环境变量： export CUDA_VISIBLE_DEVICES=0
 
 stackoverflow:https://stackoverflow.com/questions/43022843/nvidia-nvml-driver-library-version-mismatch
 

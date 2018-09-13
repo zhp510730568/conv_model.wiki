@@ -1,4 +1,5 @@
 1）growth_rate=32 densenet_block=3
+```
 /usr/bin/python /home/zhangpengpeng/PycharmProjects/tf_densenet/src/model/densenet.py
 2018-09-11 20:35:48.196271: I tensorflow/core/platform/cpu_feature_guard.cc:140] Your CPU supports instructions that this TensorFlow binary was not compiled to use: SSE4.1 SSE4.2 AVX AVX2 FMA
 2018-09-11 20:35:48.297160: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:898] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
@@ -1418,3 +1419,4 @@ epoch: 350, loss: 1.652943, test accuracy: 0.843200
 epoch: 351, loss: 1.589336, test accuracy: 0.844000
 epoch: 351, loss: 1.598744, test accuracy: 0.847100
 epoch: 351, loss: 1.656043, test accuracy: 0.843500
+```

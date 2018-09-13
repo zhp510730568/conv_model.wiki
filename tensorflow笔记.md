@@ -79,8 +79,18 @@ with tf.Session() as session:
 
 feed_dict是导入训练数据效率最低的方法，推荐使用输入pipeline，即dataset提高效率。前端时间跑densenet网络，GPU利用率时高时低，交替间隔比较大，以为GPU出啥故障了，数据集替换成cifar10数据集，发现利用率很稳定，怀疑就是feed数据的速度跟不上GPU的处理速度，导致GPU吃不饱。
 
-之前熟悉过新的数据pipeline流，即tf.data，现在有需求了，就深入学习了下，从文档到google，然后是源码中的单元测试，几乎都学习了一遍，算是有比较深入了解，之后详细测试了feed_dict和dataset的速度差异，速度差别不是一般的大，dataset从读取原始图像到喂到网络进行训练速度比feed_dict提高了好几倍，而且处理流组合起来很爽，还支持flatmap操作，这是要爽到爆。tf.data是一个比较完善的数据流处理框架，可以处理各种数据源的数据，而且非常灵活，比queue要好用的多，从数据源到对接训练网络非常方便。
-   下面是一个完整的demo，该demo从原始数据文件读取json格式的数据，处理json比较蛋疼，这里借助了py_func函数包装一个本地函数，其中，该数据源是challenger.ai一个机器翻译比赛的数据，经过转换后的格式，格式如下所示:
+之前熟悉过新的数据pipeline流，即tf.data，现在有需求了，就深入学习了下，从文档到google，然后是源码中的单元测试，几乎都学习了一遍，算是有比较深入了解，之后详细测试了feed_dict和dataset的速度差异，速度差别不是一般的大，dataset从读取原始图像到喂到网络进行训练速度比feed_dict提高了好几倍，而且处理流组合起来很爽，还支持flatmap操作，这是要爽到爆。tf.data是一个比较完善的数据流处理框架，可以处理各种数据源的数据，而且非常灵活，比queue要好用的多，从数据源到对接训练网络非常方便。下面是pipeline设置的正确顺序：
+```
+不同转换操作的顺序:
+    1) create the dataset
+    2) shuffle (with a big enough buffer size)
+    3) repeat
+    4) map with the actual work (preprocessing, augmentation…) using multiple parallel calls
+    5) batch
+    6) prefetch
+```
+
+下面是一个完整的demo，该demo从原始数据文件读取json格式的数据，处理json比较蛋疼，这里借助了py_func函数包装一个本地函数，其中，该数据源是challenger.ai一个机器翻译比赛的数据，经过转换后的格式，格式如下所示:
 ```
 {"SenID": "NA", "ChnSen": [0, 11, 39, 1051, 1091, 3207, 164, 671, 426, 78, 105, 12, 4, 1257, 2420, 563, 74, 2], "EngSen": [0, 123, 2358, 11, 764, 32, 17891, 19407, 25, 19863, 47, 112, 19842, 3268, 2], "DocID": "NA"}
 ```

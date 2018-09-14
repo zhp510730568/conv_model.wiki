@@ -104,6 +104,12 @@ from tensorflow.python.data.ops.dataset_ops import Dataset
 from tensorflow.python.client.session import Session
 from tensorflow.python.keras.preprocessing import sequence
 
+def map_fn(sentence):
+    m = json.loads(sentence.decode(encoding = "utf-8"))
+    arr =sequence.pad_sequences(np.array([m['ChnSen']]), maxlen=100, padding='post')
+    print('shape: ', type(arr))
+    return arr[0].astype(np.float32)
+
 file_dataset = tf.data.TextLineDataset('../data/dataset.txt')
 
     file_dataset=file_dataset.shuffle(buffer_size=100)\

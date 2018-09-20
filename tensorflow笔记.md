@@ -138,7 +138,7 @@ file_dataset = tf.data.TextLineDataset('../data/dataset.txt')
 # 4、tf.stop_gradient(input, name=None)
 截断input依赖的变量梯度的后向传播。数据流图中，正向传播是正常计算，但后向传播中，在数据流图中input之前的变量的梯度都不会向后传播，就相当于把input的输出当做常量。用途是微调模型，比如分类网络中，softmax之前的层加操作tf.stop_gradient,微调线性模型曾。最后的理解方法是画图，研算梯度传播，然后计算正常传播变量和被截断变量的梯度结果。下面是几个很好的demo：
 
-'''
+```
 saver = tf.train.import_meta_graph('vgg.meta')
 
 graph = tf.get_default_graph() # 访问计算图
@@ -155,9 +155,9 @@ weights = tf.Variable(tf.truncated_normal([fc7_shape[3], num_outputs], stddev=0.
 biases = tf.Variable(tf.constant(0.05, shape=[num_outputs]))
 output = tf.matmul(fc7, weights) + biases
 pred = tf.nn.softmax(output)
-'''
+```
 
-'''
+```
 import tensorflow as tf
 
 w1 = tf.Variable(2.0)
@@ -179,9 +179,9 @@ with tf.Session() as sess:
     tf.global_variables_initializer().run()
     print(sess.run(train_op))
     print(sess.run([w1, w2]))
-'''
+```
 
-'''
+```
 import tensorflow as tf
 
 w1 = tf.Variable([[1,2]])
@@ -195,4 +195,4 @@ with tf.Session() as sess:
     tf.global_variables_initializer().run()
     re = sess.run(grads)
     print(re)
-'''
+```
